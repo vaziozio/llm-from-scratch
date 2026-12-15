@@ -8,7 +8,7 @@ The final goal is to build a GPT-style language model from scratch: prepare text
 
 ## Current progress
 
-The project is currently focused on **working with text data**, following Chapter 2 of the book. The notebook covers the pipeline from raw text to input embeddings:
+The notebook covers **working with text data** (Chapter 2) and **coding attention mechanisms** (Chapter 3). The text pipeline turns raw text into input embeddings:
 
 ```text
 Raw text → Tokens → Token IDs → Input/target batches → Token + position embeddings
@@ -27,7 +27,13 @@ Implemented and explored so far:
 
 The latest example produces input embeddings with shape `[8, 4, 256]`: 8 sequences per batch, 4 tokens per sequence, and 256 dimensions per token.
 
-**Status:** the text input pipeline is in place. Attention, the full GPT model, and model training have not been implemented yet.
+**Chapter 3 is complete.** The notebook implements:
+
+- **Self-attention:** computing attention scores and context vectors, then adding trainable query, key, and value projections.
+- **Causal attention:** masking future tokens before softmax, applying dropout to attention weights, and implementing batched causal self-attention.
+- **Multi-head attention:** concatenating independent attention heads, then implementing a batched version that splits the projections across heads.
+
+Next up is assembling the GPT-style Transformer.
 
 ## Roadmap
 
@@ -35,7 +41,7 @@ The latest example produces input embeddings with shape `[8, 4, 256]`: 8 sequenc
 - ✅ **Done:** Implement simple tokenizers and explore GPT-2 BPE tokenization.
 - ✅ **Done:** Build a sliding-window dataset and data loader.
 - ✅ **Done:** Combine token and positional embeddings.
-- ⬜ **Planned:** Implement self-attention, causal attention, and multi-head attention.
+- ✅ **Done:** Implement self-attention, causal attention, and multi-head attention.
 - ⬜ **Planned:** Assemble a GPT-style Transformer with normalization, feed-forward layers, and residual connections.
 - ⬜ **Planned:** Implement the training and evaluation loops for next-token prediction.
 - ⬜ **Planned:** Pretrain the model and experiment with text generation.
